@@ -1,42 +1,96 @@
-/* ============================
-   W4 多人協作練習 - 共用樣式
-   每位組員負責修改指定區塊
-   ============================ */
+:root {
+  --bg-color: #f0f4f8;
+  --container-bg: white;
+  --header-bg: #4f8ef7;
+  --header-text: white;
+  --text-color: #333;
+  --bot-msg-bg: #f0f4f8;
+  --bot-msg-text: #333;
+  --user-msg-bg: #4caf87;
+  --user-msg-text: white;
+  --input-bg: white;
+  --input-border: #ddd;
+  --input-text: #333;
+  --button-bg: #4f8ef7;
+  --button-text: white;
+  --footer-text: #999;
+  --footer-border: #f0f0f0;
+  --border-color: #eee;
+}
+
+.dark-mode {
+  --bg-color: #1a1a1a;
+  --container-bg: #2d2d2d;
+  --header-bg: #333;
+  --header-text: #e0e0e0;
+  --text-color: #e0e0e0;
+  --bot-msg-bg: #3d3d3d;
+  --bot-msg-text: #e0e0e0;
+  --user-msg-bg: #2e7d32;
+  --user-msg-text: #e0e0e0;
+  --input-bg: #3d3d3d;
+  --input-border: #444;
+  --input-text: #e0e0e0;
+  --button-bg: #4f8ef7;
+  --button-text: white;
+  --footer-text: #888;
+  --footer-border: #444;
+  --border-color: #444;
+}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: sans-serif;
-  background-color: #f0f4f8;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
-  background: white;
+  background: var(--container-bg);
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   width: 480px;
   max-width: 95vw;
   overflow: hidden;
+  transition: background-color 0.3s;
 }
 
-/* ── header ──────────────────────────
-   組長任務：修改這裡的顏色和樣式
-   ──────────────────────────────────── */
+/* ── header ────────────────────────── */
 header {
-  background: #4f8ef7;   /* 改成你們組喜歡的顏色 */
-  color: white;
+  background: var(--header-bg);
+  color: var(--header-text);
   padding: 20px 24px;
+  position: relative;
+  transition: background-color 0.3s;
 }
 header h1 { font-size: 20px; }
 header .subtitle { font-size: 13px; opacity: 0.85; margin-top: 4px; }
 
-/* ── chat-box ────────────────────────
-   共用：不需修改
-   ──────────────────────────────────── */
+#theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── chat-box ──────────────────────── */
 #chat-box {
   height: 360px;
   overflow-y: auto;
@@ -52,50 +106,68 @@ header .subtitle { font-size: 13px; opacity: 0.85; margin-top: 4px; }
   border-radius: 12px;
   font-size: 14px;
   line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .message.bot {
-  background: #f0f4f8;
-  color: #333;
+  background: var(--bot-msg-bg);
+  color: var(--bot-msg-text);
   align-self: flex-start;
 }
 
-/* ── 使用者訊息 ──────────────────────
-   組員 A 任務：修改這裡的顏色
-   ──────────────────────────────────── */
 .message.user {
-  background: #4caf87;   /* 改成你喜歡的顏色 */
-  color: white;
+  background: var(--user-msg-bg);
+  color: var(--user-msg-text);
   align-self: flex-end;
 }
 
-/* ── input-area ──────────────────────
-   組員 B 任務：修改按鈕顏色和形狀
-   ──────────────────────────────────── */
+/* ── input-area ────────────────────── */
 .input-area {
   display: flex;
   padding: 16px;
   gap: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border-color);
+  transition: border-top 0.3s;
 }
 
 .input-area input {
   flex: 1;
   padding: 10px 14px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
+  background: var(--input-bg);
+  color: var(--input-text);
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
 }
 
 .input-area button {
-  background: #4f8ef7;   /* 改成你喜歡的顏色 */
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   border: none;
   padding: 10px 20px;
-  border-radius: 8px;   /* 改成 50px 會變成膠囊形狀 */
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+/* ── 清除按鈕 ────────────────────────
+  組員 E 任務：清除對話按鈕樣式
+   ──────────────────────────────────── */
+.input-area .clear-btn {
+  background: #e57373;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.input-area .clear-btn:hover {
+  background: #c62828;
 }
 
 /* ── footer ──────────────────────────
@@ -105,6 +177,7 @@ footer {
   padding: 12px 24px;
   text-align: center;
   font-size: 12px;
-  color: #999;
-  border-top: 1px solid #f0f0f0;
+  color: var(--footer-text);
+  border-top: 1px solid var(--footer-border);
+  transition: border-top 0.3s, color 0.3s;
 }
