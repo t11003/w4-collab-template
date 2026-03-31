@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
   <title>我們組的 Chatbot</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="container">
-    <header>
-      <!-- 組長任務：把這裡改成你們組的名稱 -->
-      <h1>🤖 第 X 組的 Chatbot</h1>
-      <p class="subtitle">W4 多人協作練習</p>
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <!-- 組長任務：把這裡改成你們組的名稱 -->
+        <h1>🤖 第 X 組的 Chatbot</h1>
+        <p class="subtitle">W4 多人協作練習</p>
+      </div>
+      <button onclick="toggleDarkMode()" id="dark-mode-btn"
+        style="background: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">🌙
+        暗色</button>
     </header>
 
     <!-- 組員 A 任務：在這裡加上訊息計數顯示 -->
-    <!-- <p id="counter">訊息數：0</p> -->
+    <p id="counter">訊息數：0</p>
 
     <div id="chat-box">
       <div class="message bot">
-        嗨！這是我們組一起做的 Chatbot 🎉
+        大膽刁民 報上名來 朕今日正好有空聽你碎嘴
       </div>
     </div>
 
@@ -35,9 +42,25 @@
   </div>
 
   <script>
+    let messageCount = 0;
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const btn = document.getElementById('dark-mode-btn');
+      if (document.body.classList.contains('dark-mode')) {
+        btn.textContent = '☀️ 亮色';
+        btn.style.color = '#333';
+        btn.style.borderColor = '#333';
+      } else {
+        btn.textContent = '🌙 暗色';
+        btn.style.color = 'white';
+        btn.style.borderColor = 'white';
+      }
+    }
+
     function sendMessage() {
       const input = document.getElementById('user-input');
       const chatBox = document.getElementById('chat-box');
+      const counter = document.getElementById('counter');
       const text = input.value.trim();
 
       if (!text) return;
@@ -49,18 +72,57 @@
 
       const botDiv = document.createElement('div');
       botDiv.className = 'message bot';
-      // 組員 A 任務：修改這裡的回覆邏輯
-      botDiv.textContent = `你說了「${text}」！`;
+      
+      let reply = "";
+      if (messageCount === 0) {
+        reply = "住口";
+      } else {
+        // 簡單的關鍵字邏輯
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const date = now.getDate();
+
+        if (text.includes("日期") || text.includes("今天") || text.includes("幾號")) {
+          reply = `今日乃西元${year}年${month}月${date}日 爾等刁民連日子都記不得嗎`;
+        } else if (text.includes("天氣")) {
+          reply = "朕觀今日晴空萬里 乃祥瑞之兆 預示朕的大好江山萬年長青";
+        } else if (text.includes("錢") || text.includes("稅") || text.includes("窮")) {
+          reply = "國庫空虛 爾等竟還敢提錢 拖出去重打三十大板";
+        } else if (text.includes("打仗") || text.includes("兵") || text.includes("敵")) {
+          reply = "朕的精銳之師早已整裝待發 區區小賊 何足掛齒";
+        } else if (text.includes("名") || text.includes("是誰")) {
+          reply = "憑你也配問朕的名諱 跪下";
+        } else if (text.includes("吃") || text.includes("飯") || text.includes("餓")) {
+          reply = "御膳房今日做了八寶鴨 朕賞你個鴨屁股吧";
+        } else {
+          const randomIndex = Math.floor(Math.random() * emperorResponses.length);
+          reply = emperorResponses[randomIndex];
+        }
+      }
+      
+      botDiv.textContent = reply;
       chatBox.appendChild(botDiv);
+
+      messageCount++;
+      counter.textContent = `訊息數：${messageCount}`;
 
       input.value = '';
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    document.getElementById('user-input').addEventListener('keypress', function(e) {
+    document.getElementById('user-input').addEventListener('keypress', function (e) {
       if (e.key === 'Enter') sendMessage();
     });
+
+    // 深色模式切換
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const btn = document.getElementById('dark-mode-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
   </script>
 
 </body>
+
 </html>
